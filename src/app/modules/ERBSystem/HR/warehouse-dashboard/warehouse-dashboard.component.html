@@ -1,0 +1,376 @@
+<div class="flex h-screen w-full overflow-hidden bg-[#f6f6f8] font-sans text-slate-900 antialiased">
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- Desktop Sidebar (always visible on lg+)           -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="hidden lg:flex flex-shrink-0 h-full">
+        <app-siedbar-warehouse></app-siedbar-warehouse>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- Mobile Sidebar Drawer + Backdrop                  -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="fixed inset-0 z-50 lg:hidden" [class.pointer-events-none]="!isMobileSidebarOpen"
+        [class.invisible]="!isMobileSidebarOpen">
+
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/40 backdrop-blur-[2px] transition-opacity duration-300"
+            [class.opacity-0]="!isMobileSidebarOpen" [class.opacity-100]="isMobileSidebarOpen"
+            (click)="closeMobileSidebar()"></div>
+
+        <!-- Drawer Panel -->
+        <div class="fixed inset-y-0 left-0 w-72 z-50 shadow-2xl transform transition-transform duration-300 ease-out"
+            [class.-translate-x-full]="!isMobileSidebarOpen" [class.translate-x-0]="isMobileSidebarOpen">
+            <app-siedbar-warehouse [isMobileOpen]="isMobileSidebarOpen" (closeMobile)="closeMobileSidebar()">
+            </app-siedbar-warehouse>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- Main Content                                      -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-[#f6f6f8]">
+
+        <!-- Header -->
+        <header
+            class="h-16 px-4 sm:px-6 flex items-center justify-between bg-white border-b border-slate-200 flex-shrink-0 z-10">
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Hamburger Button (mobile only) -->
+                <button
+                    class="lg:hidden p-2 -ml-1 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
+                    (click)="openMobileSidebar()">
+                    <span class="material-symbols-outlined" style="font-size:24px">menu</span>
+                </button>
+
+                <h2 class="text-lg font-semibold text-slate-900">Dashboard</h2>
+                <span class="text-slate-300 text-xl font-light hidden sm:inline">/</span>
+                <nav class="hidden sm:flex">
+                    <ol class="inline-flex items-center space-x-1">
+                        <li>
+                            <a href="#" class="text-sm font-medium text-slate-500 hover:text-[#1e3b8a]">Overview</a>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="material-symbols-outlined text-slate-400"
+                                style="font-size:16px">chevron_right</span>
+                            <span class="ml-1 text-sm font-medium text-slate-900">KPI Metrics</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="p-2 text-slate-500 hover:text-slate-700 transition-colors rounded-full hover:bg-slate-100">
+                    <span class="material-symbols-outlined" style="font-size:24px">notifications</span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkgJaABO2vOhw1kV9tjmhRLs7IMWxIp8N4jg_x6QxqwE2YxloN8EPi-DhHG7Oadvn20SWA8q-hq3_5SL0VTQFnN3_4ELMxPoKOePPOL-AuUZziexbZQZXkQLScJg4x0NAm1tnxhUkxDjzV6Qi9JcKQce9YMsjJ5cI4Vq2sFf2HF2N1oMI0z59A03Lih-SkKVsw-giqxv3JrQ-4AdM5ME11PdlAlaoAi8zOfYnugNXqjHDO_QE3VkGIsJZYrxvSH86xoJs-LrinyBtX"
+                        alt="User" class="w-full h-full object-cover" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- ── Loading Skeleton ── -->
+                <div *ngIf="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div *ngFor="let i of [1,2,3,4,5,6,7,8]"
+                        class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm animate-pulse">
+                        <div class="h-3 bg-slate-100 rounded w-24 mb-4"></div>
+                        <div class="h-7 bg-slate-100 rounded w-20 mb-2"></div>
+                        <div class="h-2 bg-slate-100 rounded w-28"></div>
+                    </div>
+                </div>
+
+                <!-- ── Error State ── -->
+                <div *ngIf="error"
+                    class="bg-red-50 border border-red-200 rounded-lg p-6 flex items-center gap-3 shadow-sm">
+                    <span class="material-symbols-outlined text-red-500 text-[24px]">error</span>
+                    <div>
+                        <p class="text-sm font-semibold text-red-600">{{ error }}</p>
+                        <button (click)="loadDashboard()"
+                            class="text-xs text-red-500 underline mt-1 hover:no-underline">Retry</button>
+                    </div>
+                </div>
+
+                <!-- ── KPI Bento Grid ── -->
+                <div *ngIf="!loading && kpis" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Total Products</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{ formatNumber(kpis.totalProducts) }}</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg text-[#1e3b8a]">
+                            <span class="material-symbols-outlined">inventory</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Total Warehouses</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{ kpis.totalWarehouses }}</p>
+                        </div>
+                        <div class="p-3 bg-indigo-50 rounded-lg text-indigo-600">
+                            <span class="material-symbols-outlined">warehouse</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Qty On Hand</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{ formatNumber(kpis.totalQuantityOnHand)
+                                }}</p>
+                        </div>
+                        <div class="p-3 bg-green-50 rounded-lg text-green-600">
+                            <span class="material-symbols-outlined">storage</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Total Reserved</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{ formatNumber(kpis.totalReserved) }}</p>
+                        </div>
+                        <div class="p-3 bg-orange-50 rounded-lg text-orange-600">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Total Available</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{ formatNumber(kpis.totalAvailable) }}
+                            </p>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-lg text-emerald-600">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-slate-500">Inventory Value</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-1">{{
+                                formatCurrency(kpis.totalInventoryValue) }}</p>
+                        </div>
+                        <div class="p-3 bg-purple-50 rounded-lg text-purple-600">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-amber-50 p-4 rounded-lg border border-amber-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-amber-700">Low Stock Items</p>
+                            <p class="text-2xl font-bold text-amber-700 mt-1">{{ formatNumber(kpis.lowStockItems) }}</p>
+                        </div>
+                        <div class="p-3 bg-amber-100 rounded-lg text-amber-700">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-red-50 p-4 rounded-lg border border-red-200 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-red-600">Out Of Stock</p>
+                            <p class="text-2xl font-bold text-red-600 mt-1">{{ formatNumber(kpis.outOfStockItems) }}</p>
+                        </div>
+                        <div class="p-3 bg-red-100 rounded-lg text-red-600">
+                            <span class="material-symbols-outlined">error</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Layout Grid ── -->
+                <div *ngIf="!loading" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Stock Movement Trend -->
+                    <div
+                        class="lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div
+                            class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 p-5 border-b border-slate-200">
+                            <h3 class="text-sm font-semibold text-slate-900">Stock Movement Trend</h3>
+                            <div class="flex bg-slate-100 rounded-md p-0.5 border border-slate-200">
+                                <button (click)="setTimeRange('7d')"
+                                    [ngClass]="{'bg-white text-slate-900 shadow-sm rounded-sm': activeTimeRange === '7d'}"
+                                    class="px-3 py-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">Last
+                                    7 days</button>
+                                <button (click)="setTimeRange('30d')"
+                                    [ngClass]="{'bg-white text-slate-900 shadow-sm rounded-sm': activeTimeRange === '30d'}"
+                                    class="px-3 py-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">Last
+                                    30 days</button>
+                                <button (click)="setTimeRange('90d')"
+                                    [ngClass]="{'bg-white text-slate-900 shadow-sm rounded-sm': activeTimeRange === '90d'}"
+                                    class="px-3 py-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">Last
+                                    90 days</button>
+                            </div>
+                        </div>
+                        <div class="p-5 h-64 w-full relative">
+                            <canvas #stockMovementChart></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Stock By Warehouse -->
+                    <div
+                        class="lg:col-span-1 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-5 border-b border-slate-200">
+                            <h3 class="text-sm font-semibold text-slate-900">Stock By Warehouse</h3>
+                        </div>
+                        <div class="p-5 h-48 w-full mb-2">
+                            <canvas #warehouseChart></canvas>
+                        </div>
+                        <div class="overflow-x-auto border-t border-slate-200">
+                            <table class="min-w-full divide-y divide-slate-200">
+                                <thead class="bg-slate-50">
+                                    <tr class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                                        <th class="py-2 px-4 text-left">Warehouse</th>
+                                        <th class="py-2 px-4 text-right">Products</th>
+                                        <th class="py-2 px-4 text-right">Qty</th>
+                                        <th class="py-2 px-4 text-right">Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr *ngFor="let row of warehouseRows" class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2 px-4 font-medium text-sm text-slate-900">{{ row.warehouseName }}
+                                        </td>
+                                        <td class="py-2 px-4 text-right font-mono text-sm text-slate-500">{{
+                                            formatNumber(row.totalProducts) }}</td>
+                                        <td class="py-2 px-4 text-right font-mono text-sm text-slate-500">{{
+                                            formatNumber(row.totalQuantity) }}</td>
+                                        <td class="py-2 px-4 text-right font-mono text-sm text-slate-500">{{
+                                            formatCurrency(row.inventoryValue) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Top Moving Products -->
+                    <div
+                        class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                        <div
+                            class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 p-5 border-b border-slate-200">
+                            <h3 class="text-sm font-semibold text-slate-900">Top Moving Products</h3>
+                            <div class="relative w-full sm:w-auto">
+                                <span
+                                    class="material-symbols-outlined absolute left-2.5 top-2 text-slate-400 text-[16px]">search</span>
+                                <input [(ngModel)]="searchProduct"
+                                    class="text-xs pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1e3b8a] focus:border-[#1e3b8a] w-full sm:w-48 transition-all shadow-sm"
+                                    placeholder="Search products..." type="text" />
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200">
+                                <thead class="bg-slate-50">
+                                    <tr class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                                        <th class="py-2 px-4 text-left">Product Name</th>
+                                        <th class="py-2 px-4 text-right">Total In</th>
+                                        <th class="py-2 px-4 text-right">Total Out</th>
+                                        <th class="py-2 px-4 w-32 text-left">Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white">
+                                    <tr *ngFor="let p of filteredProducts" class="hover:bg-slate-50 transition-colors">
+                                        <td class="py-2.5 px-4 font-medium text-sm text-slate-900">{{ p.productName }}
+                                        </td>
+                                        <td class="py-2.5 px-4 text-right font-mono text-[11px] text-green-600">+{{
+                                            formatNumber(p.totalIn) }}</td>
+                                        <td class="py-2.5 px-4 text-right font-mono text-[11px] text-red-600">-{{
+                                            formatNumber(p.totalOut) }}</td>
+                                        <td class="py-2.5 px-4">
+                                            <div class="flex items-center gap-1 w-full">
+                                                <div class="h-1.5 bg-green-500 rounded-sm" [style.width.%]="p.inPct">
+                                                </div>
+                                                <div class="h-1.5 bg-red-500 rounded-sm" [style.width.%]="p.outPct">
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="filteredProducts.length === 0">
+                                        <td colspan="4" class="py-6 text-center text-xs text-slate-400">No products
+                                            found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Low Stock Table ── -->
+                <div *ngIf="!loading"
+                    class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 p-5 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-900">Action Required: Low Stock</h3>
+                            <p class="text-xs text-slate-500 mt-1">Items below minimum threshold requiring immediate
+                                restocking.</p>
+                        </div>
+                        <div class="relative w-full sm:w-auto">
+                            <span
+                                class="material-symbols-outlined absolute left-2.5 top-2 text-slate-400 text-[16px]">search</span>
+                            <input [(ngModel)]="searchLowStock"
+                                class="text-xs pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#1e3b8a] focus:border-[#1e3b8a] w-full sm:w-56 transition-all shadow-sm"
+                                placeholder="Filter critical..." type="text" />
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-slate-200">
+                            <thead class="bg-slate-50">
+                                <tr class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-4 text-left w-1/4">Product Name</th>
+                                    <th class="py-3 px-4 text-left">Warehouse</th>
+                                    <th class="py-3 px-4 text-right">Qty Available</th>
+                                    <th class="py-3 px-4 text-left">Last Stock Date</th>
+                                    <th class="py-3 px-4 text-left">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr *ngFor="let item of filteredLowStock" [ngClass]="{
+                      'hover:bg-red-50 bg-red-50/30': item.status === 'critical',
+                      'hover:bg-amber-50 bg-amber-50/30': item.status === 'warning'
+                    }" class="transition-colors">
+                                    <td class="py-3 px-4 font-medium text-sm text-slate-900">{{ item.productName }}</td>
+                                    <td class="py-3 px-4 text-sm text-slate-500">{{ item.warehouseName }}</td>
+                                    <td [ngClass]="{'text-red-600': item.status === 'critical', 'text-amber-600': item.status === 'warning'}"
+                                        class="py-3 px-4 text-right font-mono font-bold text-sm">{{
+                                        item.quantityAvailable }}</td>
+                                    <td class="py-3 px-4 text-sm text-slate-500 font-mono text-[11px]">{{
+                                        formatDate(item.lastStockDate) }}</td>
+                                    <td class="py-3 px-4">
+                                        <span *ngIf="item.status === 'critical'"
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-red-200 bg-red-50 text-red-700">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Critical
+                                        </span>
+                                        <span *ngIf="item.status === 'warning'"
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-amber-200 bg-amber-50 text-amber-700">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Warning
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 text-right">
+                                        <button
+                                            class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md border border-slate-200 shadow-sm transition-colors">Restock</button>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="filteredLowStock.length === 0">
+                                    <td colspan="6" class="py-6 text-center text-xs text-slate-400">No items match your
+                                        filter</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>

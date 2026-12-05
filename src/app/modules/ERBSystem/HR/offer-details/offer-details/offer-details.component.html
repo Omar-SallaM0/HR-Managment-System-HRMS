@@ -1,0 +1,90 @@
+<div *ngIf="offer() as o" class="flex min-h-screen bg-[#f8f6f6] font-sans text-slate-900">
+
+    <!-- ── Main Content ── -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold">Offer Details</h1>
+                <!-- <span class="text-sm text-slate-500">ID: {{ o.id }}</span> -->
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button routerLink="/offer-management" type="button"
+                    class="flex items-center gap-2 px-10 py-3 rounded-lg cursor-pointer bg-[#0066FF] text-white font-bold shadow-lg shadow-blue-200 hover:bg-blue-600 hover:scale-[1.02] active:scale-95 transition-all">
+
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    Back
+                </button>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="p-8 space-y-6">
+
+            <!-- Offer Card -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 flex justify-between items-center">
+
+                <div>
+                    <h2 class="text-xl font-bold">Offer Info</h2>
+
+                    <div class="mt-3 space-y-2 text-sm">
+                        <p><span class="text-slate-500">Interview Name:</span> {{ getInterviewName(o.interviewId) }}</p>
+
+                        <p>
+                            <span class="text-slate-500">Status:</span>
+                            {{ getStatus(o.offerStatus) }}
+                        </p>
+
+                        <p>
+                            <span class="text-slate-500">Available:</span>
+                            {{ o.isAvailable ? 'Yes' : 'No' }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <p class="text-sm text-slate-500">
+                        Expires in {{ getExpireDays(o.expireDate) }} days
+                    </p>
+
+                    <div class="text-2xl font-bold text-[#2563EB]">
+                        {{ o.salaryAmount }} {{ o.currencyCode }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Terms -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6">
+
+                <h3 class="font-bold mb-4">Financial Terms</h3>
+
+                <div class="grid grid-cols-2 gap-4 text-sm">
+
+                    <div>
+                        <p class="text-slate-500">Salary</p>
+                        <p class="font-semibold">{{ o.salaryAmount }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500">Currency</p>
+                        <p class="font-semibold">{{ o.currencyCode }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500">Expire Date</p>
+                        <p class="font-semibold">{{ o.expireDate }}</p>
+                    </div>
+
+                    <!-- <div>
+                        <p class="text-slate-500">Offer ID</p>
+                        <p class="font-semibold">{{ o.id }}</p>
+                    </div> -->
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>

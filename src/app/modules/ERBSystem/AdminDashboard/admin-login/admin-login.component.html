@@ -1,0 +1,171 @@
+<div class="absolute top-6 left-6 z-50">
+    <a routerLink="/admin-login/HR-management"
+        class="flex items-center gap-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-2xl px-5 py-3 border border-white/50 dark:border-gray-700/50 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105">
+
+        <svg width="170" height="32" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+            <!-- رسم عربة التسوق (Cart) -->
+            <path d="M 5 14 L 9 29 L 31 29 L 35 14" fill="none" stroke="#2463eb" stroke-width="2.5"
+                stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M 11 14 C 11 4 29 4 31 14" fill="none" stroke="#2463eb" stroke-width="2.5"
+                stroke-linecap="round" />
+            <circle cx="14" cy="33" r="2" fill="#2463eb" />
+            <circle cx="26" cy="33" r="2" fill="#2463eb" />
+
+            <!-- رسم الـ Stack (المربعات داخل العربة) -->
+            <rect x="13" y="21" width="8" height="7" rx="1.5" fill="#2463eb" opacity="0.9" />
+            <rect x="19" y="14" width="8" height="7" rx="1.5" fill="#2463eb" opacity="0.5" />
+
+            <!-- كلمة Commerce -->
+            <text x="45" y="27" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="500"
+                fill="#334155">
+                Commerce
+            </text>
+
+            <!-- كلمة Stack -->
+            <text x="148" y="27" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800"
+                fill="url(#cartStackGrad)">
+                Stack
+            </text>
+
+            <defs>
+                <linearGradient id="cartStackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2463eb" />
+                    <stop offset="100%" stop-color="#6366f1" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+    </a>
+</div>
+
+<div class="flex min-h-screen flex-col bg-[#f6f6f8] font-sans lg:flex-row">
+
+    <!-- ═══ LEFT PANEL — Branding ══════════════════════════════════════ -->
+    <div @panelReveal
+        class="relative hidden overflow-hidden bg-[#2463eb] lg:flex lg:w-1/2 lg:items-center lg:justify-center xl:w-7/12">
+
+        <!-- Background photo -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc4a1wPnGXoYigniq7vQJyY9bHdOu8K_1tg8GmZen4mKz2ogjJYOqf-3JB0dX2YXpK94i9Zwz6w0fX7rMjEofghqwm8tUCnOzFNTSf7b02VO7bOg0Qjt7QQ2-BCz5r4Mkjb4XSYWWGGionq5sJVvLhZDZpOEK1xundRKbR3dx7OaXulGPvgs2q3h6BcNquLqDpiJN0HelNDzvr3qTtAzKRpKYUwn_cXYbrJ6k2zinmfoTCd3z5NOWvTaeXcmLXqrOqFZzPpWn8zAHr=w1000"
+                alt="Modern Office" decoding="async" fetchpriority="low" class="h-full w-full object-cover opacity-20" />
+        </div>
+
+        <!-- Soft blobs -->
+        <div class="pointer-events-none absolute inset-0 z-0 opacity-30">
+            <div class="absolute -top-[10%] -right-[10%] h-[500px] w-[500px] rounded-full bg-white/10 blur-3xl"></div>
+            <div class="absolute -bottom-[5%] -left-[5%] h-[400px] w-[400px] rounded-full bg-white/10 blur-3xl"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-xl p-12 text-white">
+
+            <!-- Logo -->
+            <div class="mb-10 flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white">
+                    <span class="material-symbols-outlined text-3xl text-[#2463eb]">layers</span>
+                </div>
+                <span class="text-3xl font-extrabold tracking-tight">
+                    ERP<span class="font-light">Central</span>
+                </span>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="mb-6 text-5xl font-extrabold leading-tight">
+                Super Admin <br />Control Center
+            </h1>
+            <p class="mb-12 text-xl font-light leading-relaxed text-white/80">
+                Securely manage your enterprise resources, system users, and global configurations from a unified
+                administrative interface.
+            </p>
+
+            <!-- Feature pills -->
+            <div class="grid grid-cols-2 gap-8">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
+                        <span class="material-symbols-outlined text-sm">verified_user</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Encrypted</p>
+                        <p class="text-xs text-white/60">AES-256 Security</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
+                        <span class="material-symbols-outlined text-sm">monitoring</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Real-time</p>
+                        <p class="text-xs text-white/60">Live Analytics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-10 left-12 z-10 text-sm text-white/40">
+            © 2024 ERP Central Systems Inc.
+        </div>
+    </div>
+
+    <!-- ═══ RIGHT PANEL — Child Subroute Container ════════════════════════════════════ -->
+    <div class="relative z-20 auth-login-shell flex flex-1 flex-col items-center justify-center bg-white p-5 sm:p-8 lg:p-16">
+        <!-- الـ glow ليهم غلاف بيقصّهم هنا، عشان الشيل نفسه (auth-login-shell) يسيب الأنيميشن يطلع برّه -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="auth-glow auth-glow-top"></div>
+            <div class="auth-glow auth-glow-bottom"></div>
+        </div>
+        <div @formReveal
+            class="w-full max-w-xl rounded-2xl border border-slate-200/80 bg-white/85 backdrop-blur-xl p-5 sm:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+
+            <!-- Mobile logo -->
+            <div class="mb-6 flex items-center gap-2 lg:hidden">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#2463eb]">
+                    <span class="material-symbols-outlined text-white">layers</span>
+                </div>
+                <span class="text-2xl font-bold text-slate-900">ERP Central</span>
+            </div>
+
+            <!-- Child Component Render Outlet (Login Form & Sign-in Button) -->
+            <router-outlet></router-outlet>
+
+            <!-- Department Navigation Tabs (Under Sign-in Button) -->
+            <div class="mt-6 border-t border-slate-100 pt-5">
+                <div class="mb-2.5 flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Select Department
+                        Portal</span>
+                    <span class="text-xs text-[#2463eb] font-semibold">4 Portals Available</span>
+                </div>
+                <nav class="flex flex-col gap-2">
+                    @for (link of navLinks; track link.path) {
+                    <a [routerLink]="link.path"
+                        routerLinkActive="!bg-[#2463eb] !text-white !border-[#2463eb] shadow-sm font-semibold"
+                        class="flex w-full items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 text-sm text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:text-slate-900 hover:border-slate-300">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-lg">{{ link.icon }}</span>
+                            <span>{{ link.label }}</span>
+                        </div>
+                        <span class="material-symbols-outlined text-base opacity-50">arrow_forward_ios</span>
+                    </a>
+                    }
+                </nav>
+            </div>
+
+            <!-- Footer links -->
+            <div class="mt-8 border-t border-slate-100 pt-6">
+                <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+                    <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-slate-400">
+                        <span class="material-symbols-outlined text-xs text-green-500">security</span>
+                        Secure Gateway
+                    </div>
+                    <a href="mailto:support@company.admin"
+                        class="flex items-center gap-1 text-sm font-medium text-slate-500 transition-colors hover:text-[#2463eb]">
+                        <span class="material-symbols-outlined text-base">support_agent</span>
+                        Contact IT Support
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

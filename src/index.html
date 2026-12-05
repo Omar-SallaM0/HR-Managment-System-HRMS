@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>ErpSystem</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- اتصال مبكر بسيرفرات جوجل عشان الخطوط تبدأ تحمل أسرع -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Inter + JetBrains Mono (طلب واحد، مفيش تكرار في styles.scss) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Symbols: display=block عشان اسم الأيقونة (visibility_off...) ميظهرش كنص -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+
+  <style>
+    /* اخفي الأيقونات لحد ما الخط يجهز، وبعدها اظهرها (ومفيش حاجة تفضل مخفية أكتر من 3 ثواني) */
+    html:not(.icons-ready) .material-symbols-outlined { visibility: hidden; }
+    .material-symbols-outlined { width: 1em; overflow: hidden; }
+  </style>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var show = function () { root.classList.add("icons-ready"); };
+      setTimeout(show, 3000);
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('24px "Material Symbols Outlined"', "layers").then(show, show);
+      } else { show(); }
+    })();
+  </script>
+</head>
+
+<body>
+  <app-root></app-root>
+  <!-- ✅ هنا الصح -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</body>
+
+</html>
